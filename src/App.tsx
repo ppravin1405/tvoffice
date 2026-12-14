@@ -99,6 +99,8 @@ const DOCK_APPS: DockApp[] = [
   },
 ];
 
+const DEFAULT_WALLPAPER_URL = '/assets/aistudio/logo_0321e139.png';
+
 const DEFAULT_SETTINGS: LauncherSettings = {
   theme: 'pitch-black',
   showStats: true,
@@ -158,14 +160,14 @@ export function App() {
   const [toast, setToast] = useState<string | null>(null);
   const [wallpaperUrl, setWallpaperUrl] = useState<string>(() => {
     try {
-      return localStorage.getItem('cleanyourtv_wallpaper') || '/wallpaper.jpeg';
+      return localStorage.getItem('cleanyourtv_wallpaper') || DEFAULT_WALLPAPER_URL;
     } catch {
-      return '/wallpaper.jpeg';
+      return DEFAULT_WALLPAPER_URL;
     }
   });
 
   const handleChangeWallpaper = (dataUrl: string | null) => {
-    const next = dataUrl || '/wallpaper.jpeg';
+    const next = dataUrl || DEFAULT_WALLPAPER_URL;
     setWallpaperUrl(next);
     try {
       if (dataUrl) localStorage.setItem('cleanyourtv_wallpaper', dataUrl);
@@ -304,16 +306,16 @@ export function App() {
           : 'bg-black'
       }`}
     >
-      {/* Home Screen Wallpaper (wallpaper.jpeg) */}
+      {/* Home Screen Wallpaper */}
       {settings.homeWallpaper && (
         <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
           <img
             src={wallpaperUrl}
             alt=""
             aria-hidden="true"
-            className="w-full h-full object-contain opacity-30 scale-95 transition-opacity duration-700"
+            className="w-full h-full object-cover opacity-35 transition-opacity duration-700"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/75 to-black/95" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/65 to-black/90" />
         </div>
       )}
 
@@ -606,6 +608,7 @@ export function App() {
       {activeScreen?.type === 'interactive' && activeScreen.id === 'wallpaper-clock' && (
         <WallpaperClockScreensaver
           wallpaperUrl={wallpaperUrl}
+          defaultWallpaperUrl={DEFAULT_WALLPAPER_URL}
           onChangeWallpaper={handleChangeWallpaper}
           onClose={() => setActiveScreen(null)}
         />

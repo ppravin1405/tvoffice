@@ -3,17 +3,19 @@ import { Image as ImageIcon, Maximize2, RotateCcw, Upload, X } from 'lucide-reac
 
 interface WallpaperClockScreensaverProps {
   wallpaperUrl: string;
+  defaultWallpaperUrl: string;
   onChangeWallpaper: (dataUrl: string | null) => void;
   onClose: () => void;
 }
 
 export function WallpaperClockScreensaver({
   wallpaperUrl,
+  defaultWallpaperUrl,
   onChangeWallpaper,
   onClose,
 }: WallpaperClockScreensaverProps) {
   const [now, setNow] = useState(() => new Date());
-  const [fitMode, setFitMode] = useState<'contain' | 'cover'>('contain');
+  const [fitMode, setFitMode] = useState<'contain' | 'cover'>('cover');
   const [drift, setDrift] = useState({ x: 0, y: 0 });
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -142,11 +144,11 @@ export function WallpaperClockScreensaver({
           {fitMode === 'contain' ? <Maximize2 className="w-3.5 h-3.5" /> : <ImageIcon className="w-3.5 h-3.5" />}
           <span>{fitMode === 'contain' ? 'Fit' : 'Fill'}</span>
         </button>
-        {wallpaperUrl !== '/wallpaper.jpeg' && (
+        {wallpaperUrl !== defaultWallpaperUrl && (
           <button
             onClick={() => onChangeWallpaper(null)}
             className="flex items-center gap-1 px-2 py-1 rounded-full hover:bg-white/15"
-            title="Reset to default wallpaper.jpeg"
+            title="Reset to default wallpaper"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
