@@ -1,0 +1,332 @@
+[
+  {
+    "id": "ad-blocking",
+    "title": "Ad Blocking",
+    "packageId": "io.github.maxhayim.adblocking",
+    "permissions": [
+      "INTERNET"
+    ],
+    "screenshot": "/screenshots/ad-blocking.jpg",
+    "summary": "Your network's ad blocker on the TV: today's queries, how many were blocked and the share, from Pi-hole (version 6, or version 5) or AdGuard Home, and one OK to pause blocking for five minutes when a site or app won't work. A community add-on, not made by or affiliated with either project. For the Clean Your TV launcher it declares a module card: once you answer **Show card** its tile reads \"Ad Blocking\" with a red glow. On any other Android TV home it is an ordinary app.",
+    "author": "has neither; reports are welcome. Pi-hole 5 and AdGuard Home are covered by JVM tests against their documented responses and local stand-ins. The screenshot shows that demo data, with the address blurred.",
+    "testedOn": "MOKA R8G (Android 14), on a home app that implements the module-card spec, against a stand-in Pi-hole 6 on the home network answering with the documented response shapes: the config pushed through ConfigProvider, login, the numbers, pause and resume, and the session closed after each round. **Not yet tried against a real Pi-hole or AdGuard Home:** the author has neither; reports are welcome. Pi-hole 5 and AdGuard Home are covered by JVM tests against their documented responses and local stand-ins. The screenshot shows that demo data, with the address blurred."
+  },
+  {
+    "id": "airplay-status",
+    "title": "AirPlay Status",
+    "packageId": "io.github.maxhayim.airplaystatus",
+    "permissions": [
+      "INTERNET",
+      "ACCESS_NETWORK_STATE"
+    ],
+    "screenshot": "/screenshots/airplay-status.jpg",
+    "summary": "How iPhones, iPads and Macs see this TV: the name it appears under, whether it offers screen mirroring or audio only, and the other AirPlay receivers on the network. It looks the way an iPhone does, by listening for mDNS announcements (_airplay._tcp for video and mirroring, _raop._tcp for audio) for six seconds while the screen is open. It is for TVs that run an AirPlay receiver such as AirPlay Server (open source); it is not made by or affiliated with Apple or that project. For the Clean Your TV launcher it declares a module card: once you answer **Show card** its tile reads \"AirPlay Status\" with a light blue glow. On any other Android TV home it is an ordinary app.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "MOKA R8G (Android 14) with AirPlay Server 0.0.36, on a home app that implements the module-card spec: the card prompt and the card, the TV found under its AirPlay name with mirroring offered, and one other receiver on the network found by name. Testing found that Android requires INTERNET for NsdManager (it threw a SecurityException without it). Names in the screenshot are blurred. The JVM tests cover matching this TV's announcements, the MAC@Name form and the name clash."
+  },
+  {
+    "id": "bluetooth-connect",
+    "title": "Bluetooth Connect",
+    "packageId": "com.gathin.btconnect",
+    "permissions": [
+      "BLUETOOTH_CONNECT",
+      "BLUETOOTH",
+      "BLUETOOTH_ADMIN"
+    ],
+    "screenshot": "/screenshots/bluetooth-connect.jpg",
+    "summary": "The TV's Bluetooth settings offer Connect and Unpair for a speaker, but no Disconnect. This add-on lists the paired speakers and headphones, each with its state, and OK on one connects it or, when it is connected, disconnects it. Nothing is unpaired. For the Clean Your TV launcher it declares a module card: once you answer **Show card** its tile reads \"Bluetooth\" with a teal glow. On any other Android TV home it is an ordinary app.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "one Philips (TPV, MediaTek, Android 14) with a JBL PartyBox 110. It calls the A2DP profile's own connect"
+  },
+  {
+    "id": "bluetooth-toggle",
+    "title": "Bluetooth Toggle",
+    "packageId": "io.github.justinnewman.bluetoothtoggle",
+    "permissions": [
+      "BLUETOOTH_CONNECT",
+      "BLUETOOTH",
+      "BLUETOOTH_ADMIN"
+    ],
+    "screenshot": "/screenshots/bluetooth-toggle.jpg",
+    "summary": "A one-press Bluetooth switch for the TV. For the Clean Your TV launcher it declares a module card, so once you answer **Show card** its tile reads \"Bluetooth Toggle\" with a blue glow; on any other Android TV home it is an ordinary app.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "Hisense 75U75N (hengshan, MediaTek), Google TV 12 / Android 12, firmware STT2.230310.002: switching off and"
+  },
+  {
+    "id": "brightness",
+    "title": "Brightness",
+    "packageId": "io.github.maxhayim.brightness",
+    "permissions": [
+      "SYSTEM_ALERT_WINDOW",
+      "FOREGROUND_SERVICE",
+      "FOREGROUND_SERVICE_SPECIAL_USE",
+      "RECEIVE_BOOT_COMPLETED"
+    ],
+    "screenshot": "/screenshots/brightness.jpg",
+    "summary": "Dims the whole picture below what the TV's own settings allow, and warms it at night, over every app, Live TV and the home screen. For the Clean Your TV launcher it declares a module card: once you answer **Show card** its tile reads \"Brightness\" with an amber glow. On any other Android TV home it is an ordinary app.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "MOKA R8G (Android 14), over ADB, with its own home app: the overlay permission granted by ADB, the layer drawn"
+  },
+  {
+    "id": "capacity-stats",
+    "title": "Capacity Stats",
+    "packageId": "com.lionlev.tv.capacity",
+    "permissions": [],
+    "screenshot": "/screenshots/capacity-stats.jpg",
+    "summary": "Optional standalone Android TV module card, maintained by lionlev21. Build with JDK 17 and Android SDK 34: ./gradlew testReleaseUnitTest lintRelease assembleRelease. The small gradlew scripts reuse the repository’s pinned Gradle wrapper with this folder as the project; no wrapper JAR is copied into the add-on and no launcher source is included. Keep this folder inside the repository when building. Install the APK you build with ADB or your preferred installer. No binaries or prebuilt APKs are committed.",
+    "author": "lionlev21.",
+    "testedOn": "a **Sony KD-50X85J running Android TV 12**."
+  },
+  {
+    "id": "digital-rain",
+    "title": "Digital Rain",
+    "packageId": "io.github.dennisoleary.digitalrain",
+    "permissions": [],
+    "screenshot": "/screenshots/digital-rain.jpg",
+    "summary": "A screensaver in the style of the film's digital rain: columns of mirrored half-width katakana and digits fall down a black screen, each with a bright head and a green trail that fades behind it, while a few glyphs in the trails change as they fall. It is drawn on the TV at about 20 frames a second, with no pictures or fonts to download.",
+    "author": "@dennis-oleary",
+    "testedOn": "NVIDIA SHIELD Android TV Pro 2019 (Android TV 11)"
+  },
+  {
+    "id": "files-card",
+    "title": "Files card",
+    "packageId": "io.github.maxhayim.filescard",
+    "permissions": [],
+    "screenshot": "/screenshots/files-card.jpg",
+    "summary": "A card for your file manager. Android TV has no file manager of its own, and the good ones have no module card. Once you answer **Show card**, this add-on's tile reads \"Files · Amaze file manager\" with a blue glow, and OK opens Amaze File Manager (free, open source, no ads, with a TV tile of its own). Without Amaze it opens the first of X-plore, Solid Explorer, FX File Explorer, CX File Explorer or Files by Google that is installed; with none of them it says so and names where to get Amaze. It only starts the other app: browsing, copying and network shares are all the file manager's. The banner is own art in Amaze's colours.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "MOKA R8G (Android 14), on a home app that implements the module-card spec: the card prompt, the card, and OK"
+  },
+  {
+    "id": "floating-clock",
+    "title": "Floating Clock",
+    "packageId": "io.github.shiruiliu.floatingclock",
+    "permissions": [],
+    "screenshot": "/screenshots/floating-clock.jpg",
+    "summary": "A minimalist floating HH:mm.ss clock screensaver over a subtle, slow-shifting ambient glow: the first five digits and separators float gently in place with staggered offsets and soft tilt, drifting slowly upward only across a carry (±1.6 s), while the last second digit flows continuously upward as a swaying vertical stream that fades at the edges. The whole clock drifts imperceptibly around the screen for burn-in protection, drawn live on the TV with no network.",
+    "author": "@shirui-liu",
+    "testedOn": "TCL Google TV (TCL C02_2K_GLB, Android 9)"
+  },
+  {
+    "id": "flock",
+    "title": "Flock",
+    "packageId": "io.github.cleanyourtv.flock",
+    "permissions": [],
+    "screenshot": "/screenshots/flock.jpg",
+    "summary": "An interactive flocking simulation for Android TV. Each bird is an independent agent that reacts to nearby birds; simple local rules produce the collective movement seen in flocks and schools of fish. Open the **Flock** module card or the app to watch the simulation full screen.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "- **TCL 32S5K**, Android TV 14 / SDK 34, G13 platform, 1280 × 720."
+  },
+  {
+    "id": "frigate-glance",
+    "title": "Frigate Glance",
+    "packageId": "io.github.nickld.frigateglance",
+    "permissions": [
+      "INTERNET",
+      "SYSTEM_ALERT_WINDOW",
+      "FOREGROUND_SERVICE",
+      "FOREGROUND_SERVICE_DATA_SYNC",
+      "RECEIVE_BOOT_COMPLETED"
+    ],
+    "screenshot": "/screenshots/frigate-glance.jpg",
+    "summary": "A community add-on, not made by or affiliated with the Frigate project.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "TCL 65Q650G (Android TV 11, Realtek RTD2851, 2 GB) with the reference launcher 2.6, Frigate 0.18.2 and the"
+  },
+  {
+    "id": "game-day",
+    "title": "Game Day",
+    "packageId": "io.github.justinnewman.gameday",
+    "permissions": [
+      "INTERNET"
+    ],
+    "screenshot": "/screenshots/game-day.jpg",
+    "summary": "Your teams' next games on Home, counted down, from calendars you already have. For the Clean Your TV launcher it declares a module card (\"Game Day\", where OK opens its settings) and, with the launcher's game_day key, hands Home each team's next game: the panel under the clock shows \"Minnesota Wild at Dallas Stars\" and \"Puck drop in 2h 18m\", then \"Live now\" while it is on, and rotates between your teams every 30 seconds. On any other Android TV home it is an ordinary app with its settings.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "Hisense 75U75N (hengshan), Google TV 12, firmware STT2.230310.002, on 26 October 2026: two calendars from the"
+  },
+  {
+    "id": "haunted",
+    "title": "Haunted",
+    "packageId": "com.gathin.haunted",
+    "permissions": [],
+    "screenshot": "/screenshots/haunted.jpg",
+    "summary": "A Halloween screensaver for the TV: the night photos of the Halloween theme, slowly crossfading (14 s each), with a few bats drifting across now and then, a ghost that fades in and floats up every half minute or so, a jack-o'-lantern glow flickering in the bottom-right corner and a small clock. The photos are in the app (seven, 1280x720, about 1 MB together) and everything is drawn on one Canvas at about 20 frames a second, so it is light enough for a 1 GB TV.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "Xiaomi Mi TV 4A (MiTV-MOOQ1), Android 10, 29 Oct 2026: crossfade, bats, ghost, glow and clock all show; 3,021 frames, 0.4% janky, 99th percentile 5 ms; any key wakes it"
+  },
+  {
+    "id": "headphones",
+    "title": "Headphones",
+    "packageId": "io.github.maxhayim.headphones",
+    "permissions": [
+      "BLUETOOTH_CONNECT",
+      "BLUETOOTH"
+    ],
+    "screenshot": "/screenshots/headphones.jpg",
+    "summary": "Bluetooth headphones on the TV, made easy to keep quiet: one screen that shows where the sound goes now, your paired headphones with their battery, a shortcut to pairing, and a **quiet guard** that pauses and mutes the speakers when headphones drop, so a flat battery doesn't send a film's sound into a room where someone is asleep. For the Clean Your TV launcher it declares a module card: once you answer **Show card** its tile reads \"Headphones\" with a blue glow. On any other Android TV home it is an ordinary app. The screen is in English and French.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "MOKA R8G (Android 14), over ADB, with its own home app and no headphones paired: Bluetooth access granted by"
+  },
+  {
+    "id": "hindi-panchang",
+    "title": "Hindi Panchang (हिंदी पंचांग · विक्रम संवत)",
+    "packageId": "com.gathin.hindipanchang",
+    "permissions": [],
+    "screenshot": "/screenshots/hindi-panchang.jpg",
+    "summary": "A modern, sacred-themed Hindu Lunar Panchang and Vikram Samvat calendar module-card add-on for Android TV (com.gathin.hindipanchang).",
+    "author": "CleanYourTV contributors",
+    "testedOn": "Hisense 65U8G (Android TV 10), verified with full D-pad remote navigation on a physical TV."
+  },
+  {
+    "id": "hindu-calendar",
+    "title": "Panchang",
+    "packageId": "io.github.yourvoldemort.panchang",
+    "permissions": [],
+    "screenshot": "/screenshots/hindu-calendar.jpg",
+    "summary": "An optional, standalone module card with today's Hindu panchang: tithi, nakshatra, yoga and karana read at sunrise, the moment each one ends, sunrise and sunset, the day's Rahu Kala, Yamaganda, Gulika and Abhijit, and today's month and day number in one of five regional calendars, with a month grid that shows every day's tithi and nakshatra. It works out the astronomy itself, so it needs no network and no location permission. It also offers an optional system screensaver. Installing it never changes the launcher's header, date line, settings or theme; it uses only the existing module-card contract.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "Noble Skiodo NS 2K SmartTV (Skyworth sunnyvale), Android TV 14, with the CleanYourTV launcher. On the"
+  },
+  {
+    "id": "jewish-calendar",
+    "title": "Jewish Calendar",
+    "packageId": "com.lionlev.tv.jewishcalendar",
+    "permissions": [],
+    "screenshot": "/screenshots/jewish-calendar.jpg",
+    "summary": "An optional, standalone module card with Gregorian and Hebrew dates, Jewish holiday/eve and Shabbat greetings, and a clock. It also offers an optional system clock screensaver. Installing it never changes the launcher's header, date line, settings or theme. This replaces the launcher-switch proposal in #1284; it uses only the existing module-card contract.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "Android TV / Google TV"
+  },
+  {
+    "id": "koi-pond",
+    "title": "Koi Pond",
+    "packageId": "io.github.nottoobright.koipond",
+    "permissions": [],
+    "screenshot": "/screenshots/koi-pond.jpg",
+    "summary": "A calm koi pond seen from above, in pixel art, as the TV's screensaver and as a card on Home. Koi swim in pairs and alone, their shadows sliding over the pond floor; small fry dart about in schools; lily pads, lotus flowers and duckweed float at the edges, and light ripples across the floor.",
+    "author": "@nottoobright",
+    "testedOn": "TCL Smart TV Pro G08 (G08_4K_GB), Google TV 14, firmware UTT2.250416.001, 7 Nov 2026: card and screensaver, all five times of day, rain, pebbles and the breathing guide; about 10 ms a frame (99th percentile 12 ms, 16 ms in the rain) against a 33 ms budget; any key wakes the screensaver back to Home. am start com.android.systemui/.Somnambulator does not start a screensaver on this TV; a short screen_off_timeout does"
+  },
+  {
+    "id": "lich-van-nien",
+    "title": "Lịch Vạn Niên (Vietnamese almanac)",
+    "packageId": "com.tungpv.lichvannien",
+    "permissions": [
+      "RECEIVE_BOOT_COMPLETED"
+    ],
+    "screenshot": "/screenshots/lich-van-nien.jpg",
+    "summary": "An optional, standalone module card for the Vietnamese lunar almanac. The Home tile says whether today is a *hoàng đạo* (auspicious) or *hắc đạo* (inauspicious) day and lists today's six good double-hours, so a glance at Home is enough. OK opens a full screen with the lunar date, the *can chi* (sexagenary names) of day, month and year, the day's star, a 12-hour ring with the zodiac animals (the TV's own emoji font) that marks the good hours and the current one, and the day's *trực* with what it suits and what to avoid. Left/Right page through days, OK returns to today. Everything is computed on the TV for Vietnam (UTC+7); no data is downloaded. Design notes in DESIGN.md. The screen is in Vietnamese.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "Expressluck AiPro4K (sepolia), Android TV 14 (UKN7.260716.014)."
+  },
+  {
+    "id": "neon-dream",
+    "title": "Neon Dream",
+    "packageId": "io.github.smartgenius2.neondream",
+    "permissions": [],
+    "screenshot": "/screenshots/neon-dream.jpg",
+    "summary": "A screensaver of a neon city in the rain, or a synthwave sun over a glowing grid, with the clock drifting over it. It is drawn on the TV at about 30 frames a second, with no pictures or fonts to download.",
+    "author": "@SmartGenius2",
+    "testedOn": "Challenger R3 (Android TV 11)"
+  },
+  {
+    "id": "nepali-calendar",
+    "title": "Nepali Calendar",
+    "packageId": "com.oneyuv.tv.nepalicalendar",
+    "permissions": [],
+    "screenshot": "/screenshots/nepali-calendar.jpg",
+    "summary": "An optional, standalone module card with today's Bikram Sambat (BS) date in Devanagari and in Latin letters, the Gregorian date, a clock, and the BS month as a grid. It also offers an optional system clock screensaver. Installing it never changes the launcher's header, date line, settings or theme; it uses only the existing module-card contract.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "a Hisense 50A6H4 (SmartTV 4K, songshan), Android TV 11, with the CleanYourTV launcher: the"
+  },
+  {
+    "id": "news-screensaver",
+    "title": "News screensaver",
+    "packageId": "com.gathin.newsdream",
+    "permissions": [
+      "INTERNET"
+    ],
+    "screenshot": "/screenshots/news-screensaver.jpg",
+    "summary": "A system screensaver (Android's \"Daydream\") for any Android TV or Google TV that shows the news from RSS and Atom feeds you choose: one headline at a time, large, with its source, how long ago it was published and a short summary, crossfading to the next after 15 seconds (or what you set). Beside it a QR code opens the article on your phone, and \"3 / 34\" under it says where you are. Headlines from several feeds take turns, newest first, and anything older than two days is left out. A clock sits in the corner. The layout is fixed: source, headline, summary, count and code keep their places from one headline to the next, and a long headline gets smaller type instead of more lines. Against burn-in the whole picture drifts together, 6 dp round a small circle, one slow step every two minutes. The same story carried word for word by two papers (agency copy) is shown once.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "Philips 2021/22 UHD Android TV, Android 11: installed with build-and-install.sh, feeds and seconds set with"
+  },
+  {
+    "id": "overhead",
+    "title": "Overhead",
+    "packageId": "com.gathin.overhead",
+    "permissions": [
+      "INTERNET"
+    ],
+    "screenshot": "/screenshots/overhead.jpg",
+    "summary": "A screensaver (Android's \"Daydream\") for any Android TV or Google TV that shows the aircraft above a place you choose, live, on a map drawn for the screen: each plane with its callsign, altitude and speed, a fading trail of where it has been, and a card about one of them (airline, type, registration, the route when it is believable, altitude, climb or descent, speed and track). A plane that has just come into view gets the card first; otherwise the card moves to the next plane every 10 seconds. Between the 4-second updates every plane flies on smoothly with its speed, turn and climb, so nothing jumps. A clock and \"12 planes in the air\" sit in a corner.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "TCL Smart TV Pro (G08), Google TV 14 (firmware AU02): the card in the radar, chart and minimal styles, in English and Hungarian, and Overhead as the TV's screensaver"
+  },
+  {
+    "id": "photo-prints",
+    "title": "Photo Prints",
+    "packageId": "io.github.shivamsingh262.photoprints",
+    "permissions": [],
+    "screenshot": "/screenshots/photo-prints.jpg",
+    "summary": "Your own photos as a screensaver: three prints on a time-of-day sky, each the whole photo (never cropped) with rounded corners and the month and year it was taken. Every 15 seconds they slide off to the left one after another and three new ones are dealt in from the right, each at a slight tilt. A line along the bottom shows the time and the date, and moves a little at each sweep so it does not burn in.",
+    "author": "@shivamsingh262",
+    "testedOn": "Sony BRAVIA KD-65X82L (Google TV 12)"
+  },
+  {
+    "id": "photo-screensaver",
+    "title": "Photo screensaver",
+    "packageId": "com.gathin.photodream",
+    "permissions": [
+      "ACCESS_COARSE_LOCATION",
+      "INTERNET"
+    ],
+    "screenshot": "/screenshots/photo-screensaver.jpg",
+    "summary": "A system screensaver (Android's \"Daydream\") for any Android TV or Google TV that shows your own pictures and MP4 clips, separate from the launcher. Pictures go in filename order, each displayed for 20 seconds (or what you set through sync or settings) and fade into the next with optional Ken Burns animation (zoom and drift). A clip plays once, muted and cropped to fill the screen, then the loop moves on; a lone clip loops. Any key wakes the TV back to where it was.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "TCL 43P69K (G10, Google TV 12, Realtek), Netherlands."
+  },
+  {
+    "id": "prayer-times",
+    "title": "Prayer Times",
+    "packageId": "com.majnioui.tv.prayer",
+    "permissions": [
+      "INTERNET",
+      "RECEIVE_BOOT_COMPLETED",
+      "WAKE_LOCK",
+      "SCHEDULE_EXACT_ALARM",
+      "SYSTEM_ALERT_WINDOW"
+    ],
+    "screenshot": "/screenshots/prayer-times.jpg",
+    "summary": "Today's five prayer times and sunrise for one city, full screen on the TV, with the next prayer highlighted and a countdown to it, plus today's Gregorian and Hijri dates. Each prayer has its Arabic and English name. For the Clean Your TV launcher it declares a module card, so once you answer **Show card** its tile reads \"Prayer Times\" with a green glow; on any other Android TV home it is an ordinary app.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "- Xiaomi TV (MiTV-MOOR2), Google TV 11, RTM5.220609.003: the page, the countdown, the card prompt and the card shown in the launcher's dock."
+  },
+  {
+    "id": "quiet-hours",
+    "title": "Quiet Hours",
+    "packageId": "io.github.maxhayim.quiethours",
+    "permissions": [
+      "FOREGROUND_SERVICE",
+      "FOREGROUND_SERVICE_SPECIAL_USE",
+      "RECEIVE_BOOT_COMPLETED"
+    ],
+    "screenshot": "/screenshots/quiet-hours.jpg",
+    "summary": "A volume cap for the night: from 20:00 to 07:00 (or all day, or never) the TV's media volume can't go above the level you set. A press of Volume Up, an app that starts loud or a loud advert is brought back down to the cap at once. The cap never raises a quieter volume, and headphones can stay uncapped, since they don't wake the room. For the Clean Your TV launcher it declares a module card: once you answer **Show card** its tile reads \"Quiet Hours\" with a violet glow. On any other Android TV home it is an ordinary app.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "MOKA R8G (Android 14), over ADB, on a home app that implements the module-card spec: the card prompt and the card, the screen with the volume line, and the service running while Quiet Hours is Scheduled. Testing found that lowering a muted stream's volume can unmute it on Android, so the cap now leaves a muted TV alone (a JVM test covers it). The volume being brought down to the cap was not tried with sound: the test TV stays muted because a baby sleeps nearby. The JVM tests cover the decisions (the window past midnight, the cap as a volume step, never silence, headphones, fixed volume, muted)."
+  },
+  {
+    "id": "releases",
+    "title": "Releases",
+    "packageId": "dev.mpauwels.releases",
+    "permissions": [
+      "INTERNET"
+    ],
+    "screenshot": null,
+    "summary": "What your Sonarr and Radarr release today, what comes in the next 7 days, and what was added last, as one screen on the TV. For the Clean Your TV launcher it declares a module card (\"Releases\"). On any other Android TV home it is an ordinary app.",
+    "author": "CleanYourTV contributors",
+    "testedOn": "Sony XR-55X90J (BRAVIA_VH2_EU), Google TV 12."
+  }
+]
